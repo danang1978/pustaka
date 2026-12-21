@@ -36,7 +36,7 @@
                     </h2>
 
                     <p>
-                        Data dokumen hukum DJIH
+                        Data dokumen hukum Pustaka
                     </p>
 
                 </div>

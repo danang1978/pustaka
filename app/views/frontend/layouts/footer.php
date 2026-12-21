@@ -5,10 +5,10 @@
         <div>
             <div class="footer-brand">
                 <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
-                <h3>DJIH PMI JATENG</h3>
+                <h3>PUSTAKA PMI JATENG</h3>
             </div>
             <p>
-                Jaringan Dokumentasi &amp; Informasi Hukum serta Pustaka Digital Palang Merah Indonesia Provinsi Jawa Tengah untuk keterbukaan regulasi dan literasi kepalangmerahan.
+                Pustaka Digital &amp; Dokumentasi Hukum Palang Merah Indonesia Provinsi Jawa Tengah untuk keterbukaan regulasi dan literasi kepalangmerahan.
             </p>
         </div>
 
@@ -51,7 +51,7 @@
 
     <div class="footer-bottom">
         <span>&copy; <?= date('Y') ?> INFOKOM PMI Provinsi Jawa Tengah. All rights reserved.</span>
-        <span>Portal Resmi DJIH &amp; Pustaka Digital</span>
+        <span>Portal Resmi Pustaka Digital PMI Jawa Tengah</span>
     </div>
 
 </footer>

@@ -3,7 +3,7 @@
 <section class="page-banner">
     <div class="page-banner-content">
         <h1>Kontak Kami</h1>
-        <p>Hubungi pengelola DJIH &amp; Pustaka Digital PMI Provinsi Jawa Tengah</p>
+        <p>Hubungi pengelola Pustaka Digital PMI Provinsi Jawa Tengah</p>
     </div>
 </section>
 

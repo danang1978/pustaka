@@ -5,7 +5,7 @@
     <div class="page-banner-content">
 
         <h1>
-            Tentang DJIH
+            Tentang Pustaka PMI Jawa Tengah
         </h1>
 
         <p>
@@ -28,7 +28,7 @@
 
             <p>
 
-                DJIH merupakan platform digital
+                Pustaka PMI Jawa Tengah merupakan platform digital
                 untuk pengelolaan dokumentasi hukum,
                 arsip regulasi, SOP, surat keputusan,
                 ebook, dan layanan informasi publik

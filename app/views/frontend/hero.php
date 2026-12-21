@@ -15,7 +15,7 @@ $totalEbookCategories = isset($totalEbookCategories) ? (int)$totalEbookCategorie
 
         <span class="hero-eyebrow">
             <i class="fas fa-shield-halved" aria-hidden="true"></i>
-            Portal Resmi JDIH &amp; Pustaka Digital
+            Portal Resmi Pustaka Digital PMI Jawa Tengah
         </span>
 
         <h2 class="hero-title">
@@ -39,7 +39,7 @@ $totalEbookCategories = isset($totalEbookCategories) ? (int)$totalEbookCategorie
 
         <div class="hero-quick-links">
             <span>Akses cepat:</span>
-            <a href="#layanan-djih" class="hero-quick-pill">
+            <a href="#layanan-pustaka" class="hero-quick-pill">
                 <i class="fas fa-scale-balanced" aria-hidden="true"></i>
                 Kategori Produk Hukum
             </a>

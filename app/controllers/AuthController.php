@@ -167,6 +167,16 @@ class AuthController extends Controller {
         verifyCsrf();
 
         /* =====================================
+           VALIDASI CLOUDFLARE TURNSTILE
+        ====================================== */
+
+        if (!verifyTurnstile()) {
+            $_SESSION['error'] = 'Verifikasi keamanan Cloudflare gagal. Silakan coba lagi.';
+            header('Location: ' . base_url('auth/login'));
+            exit;
+        }
+
+        /* =====================================
            INPUT
         ====================================== */
 
@@ -474,6 +484,16 @@ class AuthController extends Controller {
         }
 
         verifyCsrf();
+
+        /* =====================================
+           VALIDASI CLOUDFLARE TURNSTILE
+        ====================================== */
+
+        if (!verifyTurnstile()) {
+            $_SESSION['error'] = 'Verifikasi keamanan Cloudflare gagal. Silakan coba lagi.';
+            header('Location: ' . base_url('auth/register'));
+            exit;
+        }
 
         /* =====================================
            INPUT

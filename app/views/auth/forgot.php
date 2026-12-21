@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lupa Password — DJIH PMI JATENG</title>
+    <title>Lupa Password — Pustaka PMI JATENG</title>
     <link rel="icon" type="image/png" href="<?= base_url('assets/img/logo/favicon.png') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

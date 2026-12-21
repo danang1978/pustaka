@@ -7,7 +7,7 @@
         <div class="document-header">
 
             <h2>
-                Produk Hukum DJIH
+                Produk Hukum Pustaka
             </h2>
 
             <p>

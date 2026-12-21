@@ -9,7 +9,7 @@
         </h1>
 
         <p>
-            Layanan dan fitur modern DJIH
+            Layanan dan fitur modern Pustaka Digital PMI Jawa Tengah
         </p>
 
     </div>

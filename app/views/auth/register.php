@@ -1,5 +1,5 @@
 <?php
-$title = 'Register User — DJIH PMI JATENG';
+$title = 'Register User — Pustaka PMI JATENG';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -16,6 +16,9 @@ $title = 'Register User — DJIH PMI JATENG';
 
     <link rel="stylesheet" href="<?= base_url('assets/css/frontend.modern.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <?php if (function_exists('isTurnstileEnabled') && isTurnstileEnabled()): ?>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <?php endif; ?>
 </head>
 
 <body>
@@ -28,7 +31,7 @@ $title = 'Register User — DJIH PMI JATENG';
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 Kembali ke Beranda
             </a>
-            <h1>DJIH PMI JATENG</h1>
+            <h1>PUSTAKA PMI JATENG</h1>
             <p>
                 Buat akun untuk mengakses koleksi lengkap dokumen hukum, ebook digital, dan layanan informasi PMI Jawa Tengah.
             </p>
@@ -126,6 +129,12 @@ $title = 'Register User — DJIH PMI JATENG';
                     </button>
                 </div>
             </div>
+
+            <?php if (function_exists('isTurnstileEnabled') && isTurnstileEnabled()): ?>
+                <div class="turnstile-wrap">
+                    <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars(TURNSTILE_SITE_KEY) ?>" data-theme="light"></div>
+                </div>
+            <?php endif; ?>
 
             <button type="submit" class="btn-auth-full">
                 Daftar Sekarang

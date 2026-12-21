@@ -19,7 +19,15 @@ if ($host !== '') {
     define('BASE_URL', 'https://pustaka.pmi-jateng.or.id/');
 }
 
-define('APP_NAME', 'APP ORGANIZATION');
+define('APP_NAME', 'Pustaka PMI Jawa Tengah');
+
+/* =========================================
+   CLOUDFLARE TURNSTILE (LOGIN SECURITY)
+   Isi Site Key & Secret Key dari Dashboard Cloudflare → Turnstile.
+   Kosongkan jika ingin menonaktifkan sementara (misal di localhost).
+========================================= */
+define('TURNSTILE_SITE_KEY', getenv('TURNSTILE_SITE_KEY') ?: '');
+define('TURNSTILE_SECRET_KEY', getenv('TURNSTILE_SECRET_KEY') ?: '');
 
 date_default_timezone_set('Asia/Jakarta');
 

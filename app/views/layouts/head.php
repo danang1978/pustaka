@@ -1,6 +1,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= htmlspecialchars($title ?? 'DJIH PMI JATENG — Dashboard') ?></title>
+<title><?= htmlspecialchars($title ?? 'Pustaka PMI JATENG — Dashboard') ?></title>
 
 <link rel="icon" type="image/png" href="<?= base_url('assets/img/logo/favicon.png') ?>">
 <link rel="shortcut icon" href="<?= base_url('assets/img/logo/favicon.png') ?>">

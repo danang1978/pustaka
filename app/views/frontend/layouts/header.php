@@ -1,5 +1,5 @@
 <?php
-$title = $title ?? 'DJIH PMI JATENG — Jaringan Dokumentasi & Informasi Hukum';
+$title = $title ?? 'Pustaka PMI JATENG — Dokumentasi Hukum & Pustaka Digital';
 $currentPath = trim($_GET['url'] ?? '', '/');
 ?>
 <!DOCTYPE html>
@@ -49,8 +49,8 @@ $currentPath = trim($_GET['url'] ?? '', '/');
                 <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
             </div>
             <div class="logo-brand-text">
-                <h1>DJIH <span>PMI JATENG</span></h1>
-                <p>Jaringan Dokumentasi &amp; Informasi Hukum</p>
+                <h1>PUSTAKA <span>PMI JATENG</span></h1>
+                <p>Pustaka Digital &amp; Dokumentasi Hukum</p>
             </div>
         </a>
 

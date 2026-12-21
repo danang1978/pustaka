@@ -1,11 +1,11 @@
-<section class="section-block bg-subtle" id="layanan-djih">
+<section class="section-block bg-subtle" id="layanan-pustaka">
 
     <div class="wrap">
 
         <div class="section-head">
             <div class="section-head-copy">
                 <span class="section-kicker">Direktori Regulasi</span>
-                <h2>Layanan Produk Hukum DJIH</h2>
+                <h2>Layanan Produk Hukum Pustaka</h2>
                 <p>Pilih kategori untuk menelusuri dokumen hukum, pedoman resmi, dan arsip regulasi PMI Provinsi Jawa Tengah.</p>
             </div>
             <a href="<?= base_url('produk') ?>" class="section-action-link">

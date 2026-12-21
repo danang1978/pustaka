@@ -57,7 +57,7 @@ id="sidebar">
         <div class="sidebar-text">
 
             <h3>
-                DJIH SYSTEM
+                PUSTAKA SYSTEM
             </h3>
 
             <p>

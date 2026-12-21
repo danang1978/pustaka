@@ -1814,6 +1814,12 @@ button, input, select, textarea {
   text-decoration: underline;
 }
 
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  margin-block-end: 1.25rem;
+}
+
 .btn-auth-full,
 .btn-auth {
   inline-size: 100%;

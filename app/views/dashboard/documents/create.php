@@ -35,7 +35,7 @@
                     </h2>
 
                     <p>
-                        Tambahkan dokumen hukum DJIH
+                        Tambahkan dokumen hukum Pustaka
                     </p>
 
                 </div>
