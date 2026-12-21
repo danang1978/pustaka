@@ -102,37 +102,23 @@
 
                 </aside>
 
-                <!-- RIGHT: PDF VIEWER CARD -->
-                <section class="ebdet-viewer-card">
-
-                    <div class="ebdet-viewer-head">
-                        <h3>
-                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                            Pratinjau Ebook
-                        </h3>
-                        <?php if ($hasPdf): ?>
-                            <a href="<?= base_url('uploads/ebooks/' . rawurlencode($ebookFile)) ?>" target="_blank" rel="noopener noreferrer" class="dash-btn-outline" style="padding:0.38rem 0.75rem; font-size:0.76rem;">
-                                <i class="fas fa-up-right-from-square" aria-hidden="true"></i>
-                                Layar Penuh
-                            </a>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="ebdet-viewer-body">
-                        <?php if ($hasPdf): ?>
-                            <iframe
-                                title="Preview Ebook PDF"
-                                src="<?= base_url('uploads/ebooks/' . rawurlencode($ebookFile)) ?>"
-                            ></iframe>
-                        <?php else: ?>
+                <!-- RIGHT: PDF FLIPBOOK VIEWER -->
+                <section>
+                    <?php if ($hasPdf): ?>
+                        <?php
+                        $flipbookPdfUrl = base_url('uploads/ebooks/' . rawurlencode($ebookFile));
+                        $flipbookTitle  = 'Pratinjau Ebook';
+                        include __DIR__ . '/../../layouts/flipbook_viewer.php';
+                        ?>
+                    <?php else: ?>
+                        <div class="ebdet-viewer-card">
                             <div style="padding:4rem 2rem; text-align:center; color:#475569;">
                                 <i class="fas fa-book-open" style="font-size:2.5rem; color:#c81e1e; margin-bottom:0.75rem;"></i>
                                 <h4 style="margin:0 0 0.4rem; color:#0f172a;">File PDF Ebook Belum Tersedia di Server</h4>
                                 <p style="margin:0; font-size:0.86rem;">Upload file <code><?= htmlspecialchars($ebookFile ?: '-') ?></code> ke folder <code>public/uploads/ebooks/</code>.</p>
                             </div>
-                        <?php endif; ?>
-                    </div>
-
+                        </div>
+                    <?php endif; ?>
                 </section>
 
             </div>

@@ -126,37 +126,23 @@
 
                 </aside>
 
-                <!-- RIGHT: PDF PREVIEW CARD -->
-                <section class="ebdet-viewer-card">
-
-                    <div class="ebdet-viewer-head">
-                        <h3>
-                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                            Pratinjau Dokumen PDF
-                        </h3>
-                        <?php if ($hasPdf): ?>
-                            <a href="<?= base_url('uploads/documents/' . rawurlencode($docFile)) ?>" target="_blank" rel="noopener noreferrer" class="dash-btn-outline" style="padding:0.38rem 0.75rem; font-size:0.76rem;">
-                                <i class="fas fa-up-right-from-square" aria-hidden="true"></i>
-                                Layar Penuh
-                            </a>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="ebdet-viewer-body">
-                        <?php if ($hasPdf): ?>
-                            <iframe
-                                title="Preview Dokumen PDF"
-                                src="<?= base_url('uploads/documents/' . rawurlencode($docFile)) ?>"
-                            ></iframe>
-                        <?php else: ?>
+                <!-- RIGHT: PDF FLIPBOOK VIEWER -->
+                <section>
+                    <?php if ($hasPdf): ?>
+                        <?php
+                        $flipbookPdfUrl = base_url('uploads/documents/' . rawurlencode($docFile));
+                        $flipbookTitle  = 'Pratinjau Dokumen PDF';
+                        include __DIR__ . '/../../layouts/flipbook_viewer.php';
+                        ?>
+                    <?php else: ?>
+                        <div class="ebdet-viewer-card">
                             <div style="padding:4rem 2rem; text-align:center; color:#475569;">
                                 <i class="fas fa-file-circle-exclamation" style="font-size:2.5rem; color:#c81e1e; margin-bottom:0.75rem;"></i>
                                 <h4 style="margin:0 0 0.4rem; color:#0f172a;">File PDF Dokumen Belum Tersedia di Server</h4>
                                 <p style="margin:0; font-size:0.86rem;">File <code><?= htmlspecialchars($docFile ?: '-') ?></code> belum ditemukan di folder <code>public/uploads/documents/</code>.</p>
                             </div>
-                        <?php endif; ?>
-                    </div>
-
+                        </div>
+                    <?php endif; ?>
                 </section>
 
             </div>

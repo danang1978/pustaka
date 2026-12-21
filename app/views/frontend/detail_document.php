@@ -119,8 +119,6 @@
 
         <!-- PDF -->
 
-        <div class="pdf-preview">
-
             <?php
             require_once __DIR__ . '/../../helpers/office_sync_helper.php';
             $docFile = $document['file_document'] ?? '';
@@ -130,21 +128,20 @@
             }
             ?>
             <?php if (!empty($docFile) && is_file($docDiskPath)): ?>
-                <iframe
-                    title="Pratinjau Dokumen PDF"
-                    src="<?= base_url('uploads/documents/' . rawurlencode($docFile)) ?>"
-                    width="100%"
-                    height="720px"
-                ></iframe>
+                <?php
+                $flipbookPdfUrl = base_url('uploads/documents/' . rawurlencode($docFile));
+                $flipbookTitle  = 'Pratinjau Dokumen PDF';
+                include __DIR__ . '/../layouts/flipbook_viewer.php';
+                ?>
             <?php else: ?>
-                <div class="empty-data" style="border:0; border-radius:0; padding:4rem 2rem;">
-                    <i class="fas fa-file-circle-exclamation" style="font-size:2.5rem; color:var(--crimson-600); margin-bottom:0.75rem;"></i>
-                    <h3 style="margin-bottom:0.4rem;">Pratinjau PDF Belum Tersedia</h3>
-                    <p>File PDF untuk dokumen ini belum ditemukan di server (<code><?= htmlspecialchars($docFile ?: '-') ?></code>).</p>
+                <div class="pdf-preview">
+                    <div class="empty-data" style="border:0; border-radius:0; padding:4rem 2rem;">
+                        <i class="fas fa-file-circle-exclamation" style="font-size:2.5rem; color:var(--crimson-600); margin-bottom:0.75rem;"></i>
+                        <h3 style="margin-bottom:0.4rem;">Pratinjau PDF Belum Tersedia</h3>
+                        <p>File PDF untuk dokumen ini belum ditemukan di server (<code><?= htmlspecialchars($docFile ?: '-') ?></code>).</p>
+                    </div>
                 </div>
             <?php endif; ?>
-
-        </div>
 
         <!-- DOWNLOAD -->
 
