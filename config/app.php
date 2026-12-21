@@ -1,12 +1,22 @@
 <?php
 
 $host = $_SERVER['HTTP_HOST'] ?? '';
-if (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false) {
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$isLocal = ($host !== '') && (
+    strpos($host, 'localhost') !== false ||
+    strpos($host, '127.0.0.1') !== false
+);
+
+if ($host !== '') {
+    $isHttps = (
+        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ||
+        (($_SERVER['SERVER_PORT'] ?? '') == 443)
+    );
+    $scheme = $isHttps ? 'https' : ($isLocal ? 'http' : 'https');
     $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
     define('BASE_URL', $scheme . '://' . $host . $scriptDir . '/');
 } else {
-    define('BASE_URL', 'https://djih.pmi-jateng.or.id/');
+    define('BASE_URL', 'https://pustaka.pmi-jateng.or.id/');
 }
 
 define('APP_NAME', 'APP ORGANIZATION');
