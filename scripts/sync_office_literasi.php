@@ -16,8 +16,10 @@ if (PHP_SAPI !== 'cli') {
     exit("Forbidden: script ini hanya boleh dijalankan lewat CLI / Cron.\n");
 }
 
-$pustakaRoot = dirname(__DIR__);
-$officeRoot  = '/www/wwwroot/office.pmi-jateng.or.id';
+$pustakaRoot  = dirname(__DIR__);
+$officeRoot   = '/www/wwwroot/office.pmi-jateng.or.id';
+$scanFolder   = in_array('--scan-folder', $argv, true);
+$hideMissing  = in_array('--hide-missing', $argv, true);
 
 foreach ($argv as $arg) {
     if (strpos($arg, '--office-dir=') === 0) {
@@ -239,10 +241,74 @@ foreach ($rows as $row) {
     }
 }
 
+/* =========================================================
+   5. OPSIONAL: SCAN FILE PDF LANGSUNG DI FOLDER OFFICE
+========================================================= */
+$folderAdded = 0;
+if ($scanFolder && is_dir($officeUploadDir)) {
+    $pdfFiles = glob($officeUploadDir . '/*.pdf') ?: [];
+    $defaultCatKey = 'literasi';
+    if (!isset($categoryMap[$defaultCatKey])) {
+        $stmtInsertCat->execute(['Literasi', 'Dokumen literasi dari folder Office']);
+        $categoryMap[$defaultCatKey] = (int)$pustakaDb->lastInsertId();
+    }
+
+    foreach ($pdfFiles as $srcPath) {
+        $fname = basename($srcPath);
+        $destPath = $pustakaUploadDir . '/' . $fname;
+        if (!is_file($destPath) || filesize($destPath) !== filesize($srcPath)) {
+            if (@copy($srcPath, $destPath)) {
+                @chmod($destPath, 0664);
+                $filesCopied++;
+            }
+        }
+
+        $stmtFindByFile->execute([$fname]);
+        if (!$stmtFindByFile->fetch(PDO::FETCH_ASSOC)) {
+            $cleanTitle = preg_replace('/^\d+_/', '', pathinfo($fname, PATHINFO_FILENAME));
+            $cleanTitle = trim(preg_replace('/[_]+/', ' ', $cleanTitle));
+            $stmtInsertDoc->execute([
+                ':category_id'     => $categoryMap[$defaultCatKey],
+                ':title'           => $cleanTitle ?: $fname,
+                ':document_number' => '',
+                ':publish_year'    => date('Y', filemtime($srcPath)),
+                ':description'     => 'Dokumen disinkronkan langsung dari folder Office Literasi.',
+                ':file_document'   => $fname,
+                ':document_type'   => 'Literasi',
+                ':publisher'       => 'PMI Provinsi Jawa Tengah',
+                ':created_at'      => date('Y-m-d H:i:s', filemtime($srcPath)),
+            ]);
+            $folderAdded++;
+        }
+    }
+}
+
+/* =========================================================
+   6. OPSIONAL: SEMBUNYIKAN DOKUMEN LAMA YANG FILE PDF-NYA HILANG
+========================================================= */
+$hiddenCount = 0;
+if ($hideMissing) {
+    $allDocs = $pustakaDb->query("SELECT id, file_document FROM legal_documents WHERE status = 'publish'")->fetchAll(PDO::FETCH_ASSOC);
+    $stmtHide = $pustakaDb->prepare("UPDATE legal_documents SET status = 'draft' WHERE id = ?");
+    foreach ($allDocs as $d) {
+        $f = trim((string)($d['file_document'] ?? ''));
+        if ($f === '' || !is_file($pustakaUploadDir . '/' . $f)) {
+            $stmtHide->execute([(int)$d['id']]);
+            $hiddenCount++;
+        }
+    }
+}
+
 echo "\n=== HASIL SINKRONISASI ===\n";
 echo "Dokumen baru ditambahkan : {$inserted}\n";
 echo "Dokumen diperbarui       : {$updated}\n";
 echo "File PDF disalin         : {$filesCopied}\n";
+if ($scanFolder) {
+    echo "File tambahan dari folder: {$folderAdded}\n";
+}
+if ($hideMissing) {
+    echo "Dokumen tanpa PDF (draft): {$hiddenCount}\n";
+}
 if ($filesMissing > 0) {
     echo "File PDF tidak ditemukan : {$filesMissing}\n";
 }
