@@ -1464,6 +1464,227 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
+   EBOOK DETAIL & READER PAGE (ADMIN /ebook/detail/{id})
+   ========================================================================== */
+
+.ebdet-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.ebdet-side-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-xl);
+  padding: 1.4rem;
+  box-shadow: var(--adm-shadow-xs);
+  position: sticky;
+  inset-block-start: 84px;
+}
+
+.ebdet-cover {
+  inline-size: 156px;
+  block-size: 214px;
+  margin: 0 auto 1.15rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--adm-subtle);
+  border: 1px solid var(--adm-border);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.16);
+}
+
+.ebdet-cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ebdet-cover-empty {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--adm-crimson-soft), #fff1f2);
+  color: var(--adm-crimson);
+  font-size: 2.5rem;
+}
+
+.ebdet-head {
+  text-align: center;
+  margin-block-end: 1.1rem;
+}
+
+.ebdet-cat {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--adm-crimson-soft);
+  color: var(--adm-crimson);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-block-end: 0.55rem;
+}
+
+.ebdet-head h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--adm-ink);
+  line-height: 1.35;
+  margin: 0 0 0.35rem;
+}
+
+.ebdet-author {
+  font-size: 0.8rem;
+  color: var(--adm-muted);
+  margin: 0;
+}
+
+.ebdet-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-block-end: 1.1rem;
+}
+
+.ebdet-stat-box {
+  background: var(--adm-subtle);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ebdet-stat-box i {
+  color: var(--adm-crimson);
+  font-size: 0.9rem;
+}
+
+.ebdet-stat-box strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--adm-ink);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ebdet-stat-box span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--adm-muted);
+}
+
+.ebdet-desc {
+  font-size: 0.82rem;
+  color: var(--adm-ink-2);
+  line-height: 1.6;
+  padding: 0.85rem;
+  border-radius: var(--adm-radius-sm);
+  background: var(--adm-subtle);
+  border: 1px solid var(--adm-border-soft);
+  margin-block-end: 1.1rem;
+  max-block-size: 160px;
+  overflow-y: auto;
+}
+
+.ebdet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.ebdet-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--adm-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--adm-ease);
+}
+
+.ebdet-btn-read {
+  background: var(--adm-crimson);
+  color: #ffffff;
+  border: 1px solid var(--adm-crimson);
+}
+
+.ebdet-btn-read:hover {
+  background: var(--adm-crimson-dark);
+}
+
+.ebdet-btn-download {
+  background: var(--adm-card);
+  color: var(--adm-ink-2);
+  border: 1px solid var(--adm-border);
+}
+
+.ebdet-btn-download:hover {
+  background: var(--adm-subtle);
+  color: var(--adm-ink);
+  border-color: #cbd5e1;
+}
+
+.ebdet-viewer-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.ebdet-viewer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.3rem;
+  background: var(--adm-subtle);
+  border-block-end: 1px solid var(--adm-border);
+}
+
+.ebdet-viewer-head h3 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ebdet-viewer-head h3 i {
+  color: var(--adm-crimson);
+}
+
+.ebdet-viewer-body iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 780px;
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  .ebdet-grid {
+    grid-template-columns: 1fr;
+  }
+  .ebdet-side-card {
+    position: static;
+  }
+  .ebdet-viewer-body iframe {
+    block-size: 560px;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 
