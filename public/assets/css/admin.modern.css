@@ -1261,6 +1261,209 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
+   EBOOK SHELF — COMPACT HORIZONTAL BOOK CARDS (ADMIN /ebook)
+   ========================================================================== */
+
+.ebook-shelf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-block-end: 1.25rem;
+}
+
+.ebook-shelf-search {
+  flex: 1 1 280px;
+  max-inline-size: 380px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-sm);
+  padding: 0 0.85rem;
+  transition: border-color var(--adm-ease), box-shadow var(--adm-ease);
+}
+
+.ebook-shelf-search:focus-within {
+  border-color: var(--adm-crimson);
+  box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.1);
+}
+
+.ebook-shelf-search i {
+  color: var(--adm-muted);
+  font-size: 0.86rem;
+}
+
+.ebook-shelf-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.62rem 0;
+  font-size: 0.86rem;
+  color: var(--adm-ink);
+}
+
+.ebook-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ebook-filter-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-card);
+  color: var(--adm-ink-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--adm-ease);
+}
+
+.ebook-filter-pill:hover {
+  border-color: var(--adm-crimson);
+  color: var(--adm-crimson);
+}
+
+.ebook-filter-pill.active {
+  background: var(--adm-crimson);
+  border-color: var(--adm-crimson);
+  color: #ffffff;
+}
+
+.ebook-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1rem;
+}
+
+.ebook-shelf-card {
+  display: flex;
+  gap: 1rem;
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  padding: 0.9rem;
+  box-shadow: var(--adm-shadow-xs);
+  transition: transform var(--adm-ease), box-shadow var(--adm-ease), border-color var(--adm-ease);
+}
+
+.ebook-shelf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--adm-shadow-sm);
+  border-color: var(--adm-crimson-border);
+}
+
+.ebook-shelf-cover {
+  inline-size: 92px;
+  block-size: 128px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--adm-subtle);
+  border: 1px solid var(--adm-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.ebook-shelf-cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ebook-shelf-cover-empty {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--adm-crimson-soft), #fff1f2);
+  color: var(--adm-crimson);
+  font-size: 1.65rem;
+}
+
+.ebook-shelf-info {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ebook-shelf-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  background: var(--adm-crimson-soft);
+  color: var(--adm-crimson);
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-block-end: 0.35rem;
+}
+
+.ebook-shelf-info h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+  line-height: 1.32;
+  margin: 0 0 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ebook-shelf-author {
+  font-size: 0.75rem;
+  color: var(--adm-muted);
+  margin: 0 0 0.55rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ebook-shelf-foot {
+  margin-block-start: auto;
+  padding-block-start: 0.55rem;
+  border-block-start: 1px solid var(--adm-border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ebook-shelf-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.74rem;
+  color: var(--adm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ebook-shelf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.75rem;
+  border-radius: 8px;
+  background: var(--adm-crimson);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--adm-ease);
+}
+
+.ebook-shelf-btn:hover {
+  background: var(--adm-crimson-dark);
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 
