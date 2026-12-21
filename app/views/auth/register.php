@@ -31,15 +31,6 @@ $title = 'Register User — Pustaka PMI JATENG';
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 Kembali ke Beranda
             </a>
-            <div class="auth-logo-hero">
-                <div class="auth-logo-emblem">
-                    <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
-                </div>
-                <div class="auth-logo-meta">
-                    <strong>Palang Merah Indonesia</strong>
-                    <span>Provinsi Jawa Tengah</span>
-                </div>
-            </div>
             <h1>PUSTAKA PMI JATENG</h1>
             <p>
                 Buat akun untuk mengakses koleksi lengkap dokumen hukum, ebook digital, dan layanan informasi PMI Jawa Tengah.
