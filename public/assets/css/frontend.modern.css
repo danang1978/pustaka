@@ -921,11 +921,11 @@ button, input, select, textarea {
   transform: translateX(4px);
 }
 
-/* Ebook Editorial Grid */
+/* Ebook Editorial Grid (Compact & Proportional) */
 .ebook-grid-modern {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 196px));
+  gap: 1.15rem;
 }
 
 .ebook-card-modern {
@@ -933,7 +933,7 @@ button, input, select, textarea {
   flex-direction: column;
   background: var(--white);
   border: 1px solid var(--ink-200);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   overflow: clip;
   box-shadow: var(--shadow-xs);
   transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
@@ -948,6 +948,7 @@ button, input, select, textarea {
 .ebook-cover-frame {
   position: relative;
   aspect-ratio: 3 / 4;
+  max-block-size: 240px;
   background: var(--ink-100);
   overflow: clip;
   border-block-end: 1px solid var(--ink-100);
@@ -971,19 +972,19 @@ button, input, select, textarea {
   place-items: center;
   background: linear-gradient(145deg, var(--ink-100), var(--ink-50));
   color: var(--ink-400);
-  font-size: 2.5rem;
+  font-size: 2rem;
 }
 
 .ebook-cat-badge {
   position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  padding: 0.25rem 0.65rem;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.55rem;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--r-xs);
   background: rgba(15, 23, 42, 0.82);
   backdrop-filter: blur(6px);
   color: var(--white);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -992,15 +993,15 @@ button, input, select, textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 1.15rem 1.2rem;
+  padding: 0.85rem 0.95rem;
 }
 
 .ebook-card-body h3 {
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--ink-900);
-  line-height: 1.38;
-  margin-block-end: 0.4rem;
+  line-height: 1.35;
+  margin-block-end: 0.35rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1009,22 +1010,22 @@ button, input, select, textarea {
 }
 
 .ebook-author-line {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--ink-500);
-  margin-block-end: 1rem;
+  margin-block-end: 0.75rem;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .ebook-card-cta {
   margin-block-start: auto;
-  padding-block-start: 0.85rem;
+  padding-block-start: 0.65rem;
   border-block-start: 1px solid var(--ink-100);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--crimson-600);
 }
@@ -2036,6 +2037,10 @@ button, input, select, textarea {
   .logo-brand-text p { display: none; }
   .stats-matrix { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
+  .ebook-grid-modern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
   .hero-search {
     flex-direction: column;
     align-items: stretch;

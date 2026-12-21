@@ -785,6 +785,137 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
+   COMPACT EBOOK GRID & TABLE COVERS (ADMIN)
+   ========================================================================== */
+
+.management-search-box {
+  max-inline-size: 380px !important;
+  margin-block-end: 1.25rem !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: var(--adm-radius-sm) !important;
+  background: var(--adm-card) !important;
+  padding: 0 0.9rem !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.management-search-box input {
+  border: none !important;
+  outline: none !important;
+  padding: 0.62rem 0 !important;
+  font-size: 0.86rem !important;
+  background: transparent !important;
+  width: 100%;
+}
+
+.ebook-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 205px)) !important;
+  gap: 1.1rem !important;
+  align-items: stretch;
+}
+
+.ebook-card {
+  display: flex !important;
+  flex-direction: column;
+  background: var(--adm-card) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: var(--adm-radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: var(--adm-shadow-xs) !important;
+  transition: transform var(--adm-ease), box-shadow var(--adm-ease) !important;
+  padding: 0 !important;
+}
+
+.ebook-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--adm-shadow-sm) !important;
+}
+
+.ebook-cover {
+  inline-size: 100% !important;
+  block-size: 215px !important;
+  background: var(--adm-subtle) !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.ebook-cover img {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.ebook-body {
+  padding: 0.85rem !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ebook-category {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.18rem 0.55rem !important;
+  border-radius: 6px !important;
+  background: var(--adm-crimson-soft) !important;
+  color: var(--adm-crimson) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700;
+  margin-block-end: 0.45rem !important;
+}
+
+.ebook-body h3 {
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 0.3rem !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ebook-author {
+  font-size: 0.75rem !important;
+  color: var(--adm-muted) !important;
+  margin: 0 0 0.65rem !important;
+}
+
+.ebook-mini-stats,
+.ebook-stats {
+  font-size: 0.72rem !important;
+  color: var(--adm-muted) !important;
+  margin-block-end: 0.75rem !important;
+}
+
+.ebook-action {
+  margin-block-start: auto;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.ebook-action a {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem 0.6rem !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600;
+}
+
+.table-cover {
+  inline-size: 44px !important;
+  block-size: 60px !important;
+  object-fit: cover !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--adm-border);
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 
