@@ -31,6 +31,15 @@ $title = 'Login Sistem — Pustaka PMI JATENG';
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 Kembali ke Beranda
             </a>
+            <div class="auth-logo-hero">
+                <div class="auth-logo-emblem">
+                    <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
+                </div>
+                <div class="auth-logo-meta">
+                    <strong>Palang Merah Indonesia</strong>
+                    <span>Provinsi Jawa Tengah</span>
+                </div>
+            </div>
             <h1>PUSTAKA PMI JATENG</h1>
             <p>
                 Platform Dokumentasi Hukum &amp; Ebook Digital Modern Palang Merah Indonesia Provinsi Jawa Tengah.
@@ -40,6 +49,14 @@ $title = 'Login Sistem — Pustaka PMI JATENG';
 
     <div class="auth-right">
         <form method="POST" action="<?= base_url('auth/processLogin') ?>" class="auth-form">
+
+            <div class="auth-form-brand">
+                <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
+                <div>
+                    <strong>PUSTAKA <span>PMI JATENG</span></strong>
+                    <small>Palang Merah Indonesia Provinsi Jawa Tengah</small>
+                </div>
+            </div>
 
             <h2>Masuk ke Sistem</h2>
             <p class="auth-subtitle">Silakan masukkan kredensial akun Anda untuk mengakses dashboard.</p>

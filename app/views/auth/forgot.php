@@ -19,6 +19,14 @@
 
     <div class="auth-card">
 
+        <div class="auth-form-brand">
+            <img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="Logo PMI Jawa Tengah">
+            <div>
+                <strong>PUSTAKA <span>PMI JATENG</span></strong>
+                <small>Palang Merah Indonesia Provinsi Jawa Tengah</small>
+            </div>
+        </div>
+
         <h1>Lupa Password</h1>
         <p>Masukkan email akun Anda untuk menerima kode OTP reset password.</p>
 
