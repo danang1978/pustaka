@@ -18,6 +18,12 @@ class App {
         if(isset($url[0]))
         {
 
+            if(in_array(strtolower($url[0]), ['uploads', 'assets'], true))
+            {
+                http_response_code(404);
+                exit('File tidak ditemukan');
+            }
+
             $controllerName =
             ucfirst($url[0]) . 'Controller';
 

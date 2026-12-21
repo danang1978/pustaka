@@ -229,17 +229,24 @@
 
         <div class="pdf-preview">
 
-            <iframe
-            title="Pratinjau Ebook PDF"
-            src="<?= base_url(
-            'uploads/ebooks/' .
-            $ebook['file_pdf']
-            ) ?>"
-
-            width="100%"
-            height="850px">
-
-            </iframe>
+            <?php
+            $ebookFile = $ebook['file_pdf'] ?? '';
+            $ebookDiskPath = __DIR__ . '/../../../public/uploads/ebooks/' . $ebookFile;
+            ?>
+            <?php if (!empty($ebookFile) && is_file($ebookDiskPath)): ?>
+                <iframe
+                    title="Pratinjau Ebook PDF"
+                    src="<?= base_url('uploads/ebooks/' . rawurlencode($ebookFile)) ?>"
+                    width="100%"
+                    height="850px"
+                ></iframe>
+            <?php else: ?>
+                <div class="empty-data" style="border:0; border-radius:0; padding:4rem 2rem;">
+                    <i class="fas fa-book-open" style="font-size:2.5rem; color:var(--crimson-600); margin-bottom:0.75rem;"></i>
+                    <h3 style="margin-bottom:0.4rem;">Pratinjau Ebook Belum Tersedia</h3>
+                    <p>File PDF untuk ebook ini belum ditemukan di server (<code><?= htmlspecialchars($ebookFile ?: '-') ?></code>).</p>
+                </div>
+            <?php endif; ?>
 
         </div>
 

@@ -121,17 +121,24 @@
 
         <div class="pdf-preview">
 
-            <iframe
-            title="Pratinjau Dokumen PDF"
-            src="<?= base_url(
-            'uploads/documents/' .
-            $document['file_document']
-            ) ?>"
-
-            width="100%"
-            height="720px">
-
-            </iframe>
+            <?php
+            $docFile = $document['file_document'] ?? '';
+            $docDiskPath = __DIR__ . '/../../../public/uploads/documents/' . $docFile;
+            ?>
+            <?php if (!empty($docFile) && is_file($docDiskPath)): ?>
+                <iframe
+                    title="Pratinjau Dokumen PDF"
+                    src="<?= base_url('uploads/documents/' . rawurlencode($docFile)) ?>"
+                    width="100%"
+                    height="720px"
+                ></iframe>
+            <?php else: ?>
+                <div class="empty-data" style="border:0; border-radius:0; padding:4rem 2rem;">
+                    <i class="fas fa-file-circle-exclamation" style="font-size:2.5rem; color:var(--crimson-600); margin-bottom:0.75rem;"></i>
+                    <h3 style="margin-bottom:0.4rem;">Pratinjau PDF Belum Tersedia</h3>
+                    <p>File PDF untuk dokumen ini belum ditemukan di server (<code><?= htmlspecialchars($docFile ?: '-') ?></code>).</p>
+                </div>
+            <?php endif; ?>
 
         </div>
 
