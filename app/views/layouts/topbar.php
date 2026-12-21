@@ -76,6 +76,11 @@ count($notifications);
 
     <div class="topbar-right">
 
+        <a href="<?= base_url() ?>" target="_blank" rel="noopener noreferrer" class="topbar-public-link" title="Buka Portal Publik">
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span>Lihat Portal</span>
+        </a>
+
         <!-- NOTIFICATION -->
 
         <div class="notif-wrapper">
