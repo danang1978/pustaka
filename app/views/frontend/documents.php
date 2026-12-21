@@ -2,6 +2,11 @@
 
 <section class="page-banner">
     <div class="page-banner-content">
+        <div class="page-breadcrumb">
+            <a href="<?= base_url() ?>">Beranda</a>
+            <i class="fas fa-chevron-right" style="font-size:0.65rem;" aria-hidden="true"></i>
+            <span>Produk Hukum</span>
+        </div>
         <h1>Produk Hukum Pustaka</h1>
         <p>Dokumentasi, peraturan organisasi, surat keputusan, SOP, dan arsip informasi hukum PMI Provinsi Jawa Tengah.</p>
     </div>

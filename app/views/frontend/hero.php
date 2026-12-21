@@ -49,6 +49,12 @@ $totalEbookCategories = isset($totalEbookCategories) ? (int)$totalEbookCategorie
             </a>
         </div>
 
+        <div class="hero-trust-row">
+            <span><i class="fas fa-circle-check" aria-hidden="true"></i> Dokumen Resmi Terverifikasi</span>
+            <span><i class="fas fa-clock" aria-hidden="true"></i> Akses Publik 24/7</span>
+            <span><i class="fas fa-file-pdf" aria-hidden="true"></i> Pratinjau &amp; Unduh Langsung</span>
+        </div>
+
     </div>
 
     <div class="stats-panel" aria-label="Statistik Digital Library">

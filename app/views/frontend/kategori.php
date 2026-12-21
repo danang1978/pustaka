@@ -3,6 +3,13 @@
 <section class="page-banner">
     <div class="page-banner-content" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem;">
         <div>
+            <div class="page-breadcrumb">
+                <a href="<?= base_url() ?>">Beranda</a>
+                <i class="fas fa-chevron-right" style="font-size:0.65rem;" aria-hidden="true"></i>
+                <a href="<?= base_url('produk') ?>">Produk Hukum</a>
+                <i class="fas fa-chevron-right" style="font-size:0.65rem;" aria-hidden="true"></i>
+                <span><?= htmlspecialchars($category['category_name'] ?? 'Kategori') ?></span>
+            </div>
             <h1><?= htmlspecialchars($category['category_name'] ?? 'Kategori Dokumen') ?></h1>
             <p><?= htmlspecialchars($category['description'] ?? 'Daftar dokumen hukum pada kategori ini.') ?></p>
         </div>

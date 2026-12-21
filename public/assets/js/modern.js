@@ -103,13 +103,80 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      initResponsiveNavbar();
-      initPasswordToggles();
+  function initHeaderScrollShadow() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    function onScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  function initScrollReveal() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    var targets = document.querySelectorAll(
+      '.category-card, .ebook-card-modern, .document-card, .feature-page-card, .contact-card, .pillar-card'
+    );
+    if (!targets.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach(function (el, idx) {
+      el.classList.add('reveal-up');
+      el.style.transitionDelay = Math.min((idx % 6) * 45, 225) + 'ms';
+      io.observe(el);
     });
-  } else {
+  }
+
+  function initStatCounters() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    var counters = document.querySelectorAll('.stat-tile-value');
+    counters.forEach(function (el) {
+      var raw = (el.textContent || '').replace(/[^\d]/g, '');
+      var target = parseInt(raw, 10);
+      if (!target || target <= 1) return;
+
+      var duration = 650;
+      var start = performance.now();
+      function step(now) {
+        var progress = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target).toLocaleString('en-US');
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toLocaleString('en-US');
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function initAll() {
     initResponsiveNavbar();
     initPasswordToggles();
+    initHeaderScrollShadow();
+    initScrollReveal();
+    initStatCounters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();
