@@ -88,25 +88,19 @@ class App {
 
     public function parseURL()
     {
-
-        if(isset($_GET['url']))
-        {
+        if (isset($_GET['url'])) {
+            $cleanUrl = trim($_GET['url'], '/');
+            if ($cleanUrl === '') {
+                return [];
+            }
 
             return explode(
-
                 '/',
-
-                filter_var(
-                    rtrim($_GET['url'], '/'),
-                    FILTER_SANITIZE_URL
-                )
-
+                filter_var($cleanUrl, FILTER_SANITIZE_URL)
             );
-
         }
 
         return [];
-
     }
 
 }
