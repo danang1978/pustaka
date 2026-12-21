@@ -45,6 +45,11 @@
 
                 </div>
 
+                <a href="<?= base_url('sync/office') ?>" class="btn-add" onclick="this.innerHTML='<i class=\'fas fa-spinner fa-spin\'></i> Menyinkronkan...'">
+                    <i class="fas fa-rotate" aria-hidden="true"></i>
+                    Sync Office Literasi
+                </a>
+
             </div>
 
             <!-- =====================================

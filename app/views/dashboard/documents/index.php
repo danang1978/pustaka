@@ -41,16 +41,22 @@
 
                 </div>
 
-                <a href="<?= base_url(
-                'documents/create'
-                ) ?>"
-                class="btn-add">
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="<?= base_url('sync/office') ?>" class="dash-btn-outline" onclick="this.innerHTML='<i class=\'fas fa-spinner fa-spin\'></i> Menyinkronkan...'">
+                        <i class="fas fa-rotate" aria-hidden="true"></i>
+                        Sync Office
+                    </a>
+                    <a href="<?= base_url(
+                    'documents/create'
+                    ) ?>"
+                    class="btn-add">
 
-                    <i class="fas fa-plus"></i>
+                        <i class="fas fa-plus"></i>
 
-                    Tambah Dokumen
+                        Tambah Dokumen
 
-                </a>
+                    </a>
+                </div>
 
             </div>
 

@@ -34,6 +34,10 @@ $adminName      = htmlspecialchars($_SESSION['fullname'] ?? 'Administrator');
                     <p>Ringkasan repositori dokumen hukum, koleksi ebook digital, dan aktivitas sistem Pustaka PMI Jawa Tengah.</p>
                 </div>
                 <div class="dash-quick-actions">
+                    <a href="<?= base_url('sync/office') ?>" class="dash-btn-outline" onclick="this.innerHTML='<i class=\'fas fa-spinner fa-spin\'></i> Menyinkronkan...'">
+                        <i class="fas fa-rotate" aria-hidden="true"></i>
+                        Sync Office Literasi
+                    </a>
                     <a href="<?= base_url('documents/create') ?>" class="dash-btn-primary">
                         <i class="fas fa-plus" aria-hidden="true"></i>
                         Tambah Dokumen

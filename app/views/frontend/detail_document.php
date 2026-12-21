@@ -122,8 +122,12 @@
         <div class="pdf-preview">
 
             <?php
+            require_once __DIR__ . '/../../helpers/office_sync_helper.php';
             $docFile = $document['file_document'] ?? '';
             $docDiskPath = __DIR__ . '/../../../public/uploads/documents/' . $docFile;
+            if (!empty($docFile) && !is_file($docDiskPath)) {
+                ensureDocumentFileAvailable($docFile);
+            }
             ?>
             <?php if (!empty($docFile) && is_file($docDiskPath)): ?>
                 <iframe
