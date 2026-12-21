@@ -1,0 +1,28 @@
+RewriteOptions inherit
+<IfModule mod_rewrite.c>
+
+RewriteEngine On
+
+# Redirect HTTPS (hanya untuk production, skip localhost)
+RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Jika file/folder tidak ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Routing MVC
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+</IfModule>
+
+# Proteksi file sensitif
+<FilesMatch "^(\.env|composer\.json|composer\.lock|package\.json|package-lock\.json)$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes

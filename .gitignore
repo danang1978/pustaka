@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & Temp
+*.log
+error_log
+public/error_log
+
+# Dependencies & Server dirs
+vendor/
+node_modules/
+cgi-bin/
+.well-known/
+.env
+
+# Large user-uploaded PDFs (keep folder structure)
+public/uploads/documents/*
+!public/uploads/documents/.gitkeep
+public/uploads/ebooks/*
+!public/uploads/ebooks/.gitkeep

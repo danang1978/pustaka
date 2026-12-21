@@ -1,0 +1,11 @@
+RewriteEngine On
+
+RewriteBase /elibrary/public/
+
+# Jangan rewrite file asli
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Jangan rewrite folder asli
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
