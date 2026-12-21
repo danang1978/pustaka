@@ -1,113 +1,70 @@
 <?php include '../app/views/frontend/layouts/header.php'; ?>
 
+<section class="page-banner">
+    <div class="page-banner-content">
+        <h1>Produk Hukum Pustaka</h1>
+        <p>Dokumentasi, peraturan organisasi, surat keputusan, SOP, dan arsip informasi hukum PMI Provinsi Jawa Tengah.</p>
+    </div>
+</section>
+
 <section class="document-section">
 
     <div class="container">
 
-        <div class="document-header">
-
-            <h2>
-                Produk Hukum Pustaka
-            </h2>
-
-            <p>
-                Dokumentasi dan Informasi Hukum
-            </p>
-
-        </div>
-
         <!-- SEARCH -->
-
-        <form method="GET"
-        class="search-form">
-
-            <input type="text"
-            name="keyword"
-            value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>"
-            placeholder="Cari peraturan, surat keputusan, atau nomor dokumen...">
-
+        <form method="GET" action="<?= base_url('produk') ?>" class="search-form">
+            <input
+                type="text"
+                name="keyword"
+                value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>"
+                placeholder="Cari peraturan, surat keputusan, atau nomor dokumen..."
+            >
             <button type="submit">
-
-                <i class="fas fa-search"></i>
-
+                <i class="fas fa-search" aria-hidden="true"></i>
                 Cari
-
             </button>
-
         </form>
 
         <!-- GRID -->
-
         <div class="document-grid">
 
-            <?php foreach($documents as $doc): ?>
+            <?php if (!empty($documents)): ?>
+                <?php foreach ($documents as $doc): ?>
+                    <div class="document-card">
+                        <div class="doc-icon">
+                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                        </div>
 
-            <div class="document-card">
+                        <div class="doc-category">
+                            <?= htmlspecialchars($doc['category_name'] ?? 'Dokumen') ?>
+                        </div>
 
-                <div class="doc-icon">
+                        <h3><?= htmlspecialchars($doc['title']) ?></h3>
 
-                    <i class="fas fa-file-pdf"></i>
+                        <div class="doc-meta">
+                            <?php if (!empty($doc['document_number'])): ?>
+                                <span>Nomor: <?= htmlspecialchars($doc['document_number']) ?></span>
+                            <?php endif; ?>
+                            <span>Tahun: <?= htmlspecialchars($doc['publish_year'] ?? '-') ?></span>
+                        </div>
 
+                        <div class="doc-action">
+                            <a href="<?= base_url('produk/detail/' . $doc['id']) ?>" class="btn-view">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                                Lihat
+                            </a>
+                            <a href="<?= base_url('produk/download/' . $doc['id']) ?>" class="btn-download">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                Download
+                            </a>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="empty-data">
+                    Dokumen tidak ditemukan.
                 </div>
-
-                <div class="doc-category">
-
-                    <?= $doc['category_name'] ?>
-                </div>
-
-                <h3>
-
-                    <?= $doc['title'] ?>
-
-                </h3>
-
-                <div class="doc-meta">
-
-                    <span>
-
-                        Nomor:
-                        <?= $doc['document_number'] ?>
-
-                    </span>
-
-                    <span>
-
-                        Tahun:
-                        <?= $doc['publish_year'] ?>
-
-                    </span>
-
-                </div>
-
-                <div class="doc-action">
-
-                    <a href="<?= base_url(
-                    'uploads/documents/' .
-                    $doc['file_document']
-                    ) ?>"
-                    target="_blank"
-                    class="btn-view">
-
-                        Lihat
-
-                    </a>
-
-                    <a href="<?= base_url(
-                    'uploads/documents/' .
-                    $doc['file_document']
-                    ) ?>"
-                    download
-                    class="btn-download">
-
-                        Download
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <?php endforeach; ?>
+            <?php endif; ?>
 
         </div>
 
