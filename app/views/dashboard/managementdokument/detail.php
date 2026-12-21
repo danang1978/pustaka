@@ -322,17 +322,24 @@
 
                     <div class="management-preview-card">
 
-                        <iframe
-
-                        src="<?= base_url(
-                        'uploads/documents/' .
-                        $document['file_document']
-                        ) ?>"
-
-                        width="100%"
-                        height="850px">
-
-                        </iframe>
+                        <?php
+                        $docFile = $document['file_document'] ?? '';
+                        $docDiskPath = __DIR__ . '/../../../../public/uploads/documents/' . $docFile;
+                        ?>
+                        <?php if (!empty($docFile) && is_file($docDiskPath)): ?>
+                            <iframe
+                                title="Preview Dokumen PDF"
+                                src="<?= base_url('uploads/documents/' . rawurlencode($docFile)) ?>"
+                                width="100%"
+                                height="850px"
+                            ></iframe>
+                        <?php else: ?>
+                            <div style="padding:48px 24px; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:16px; color:#475569;">
+                                <i class="fas fa-file-circle-exclamation" style="font-size:36px; color:#dc2626; margin-bottom:12px;"></i>
+                                <h4 style="margin:0 0 6px; color:#0f172a;">File PDF Dokumen Belum Tersedia di Server</h4>
+                                <p style="margin:0; font-size:14px;">File <code><?= htmlspecialchars($docFile ?: '-') ?></code> belum ditemukan di folder <code>public/uploads/documents/</code>.</p>
+                            </div>
+                        <?php endif; ?>
 
                     </div>
 

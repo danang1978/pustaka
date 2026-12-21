@@ -213,17 +213,24 @@
 
         </div>
 
-        <iframe
-
-        src="<?= base_url(
-        'uploads/ebooks/' .
-        $ebook['file_pdf']
-        ) ?>"
-
-        width="100%"
-        height="900px">
-
-        </iframe>
+        <?php
+        $ebookFile = $ebook['file_pdf'] ?? '';
+        $ebookDiskPath = __DIR__ . '/../../../../public/uploads/ebooks/' . $ebookFile;
+        ?>
+        <?php if (!empty($ebookFile) && is_file($ebookDiskPath)): ?>
+            <iframe
+                title="Preview Ebook PDF"
+                src="<?= base_url('uploads/ebooks/' . rawurlencode($ebookFile)) ?>"
+                width="100%"
+                height="900px"
+            ></iframe>
+        <?php else: ?>
+            <div style="padding:48px 24px; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:16px; color:#475569;">
+                <i class="fas fa-book-open" style="font-size:36px; color:#dc2626; margin-bottom:12px;"></i>
+                <h4 style="margin:0 0 6px; color:#0f172a;">File PDF Ebook Belum Tersedia di Server</h4>
+                <p style="margin:0; font-size:14px;">Upload file <code><?= htmlspecialchars($ebookFile ?: '-') ?></code> ke folder <code>public/uploads/ebooks/</code>.</p>
+            </div>
+        <?php endif; ?>
 
     </div>
 
