@@ -1684,6 +1684,80 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Document Detail Metadata Table & Badges */
+.docdet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 1rem;
+}
+
+.docdet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.docdet-badge.publish {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.docdet-badge.draft {
+  background: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.docdet-badge.public {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.docdet-badge.private,
+.docdet-badge.internal {
+  background: var(--adm-crimson-soft);
+  color: var(--adm-crimson);
+  border: 1px solid var(--adm-crimson-border);
+}
+
+.docdet-meta-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block-end: 1.1rem;
+}
+
+.docdet-meta-table td {
+  padding: 0.55rem 0;
+  border-block-end: 1px solid var(--adm-border-soft);
+  font-size: 0.82rem;
+  vertical-align: top;
+}
+
+.docdet-meta-table tr:last-child td {
+  border-block-end: none;
+}
+
+.docdet-meta-table td:first-child {
+  inline-size: 86px;
+  color: var(--adm-muted);
+  font-weight: 600;
+}
+
+.docdet-meta-table td:last-child {
+  color: var(--adm-ink);
+  font-weight: 500;
+  word-break: break-word;
+}
+
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
